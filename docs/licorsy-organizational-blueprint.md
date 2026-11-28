@@ -4,7 +4,7 @@ subtitle: "Operating Model, Engineering Standards, and Platform Architecture"
 doc_type: governance
 description: "Canonical operating model for Licorsy — organizational principles, repository architecture and ownership boundaries, architecture and engineering standards, security and reliability baseline, tooling strategy, maturity model, and governance cadence."
 status: active
-version: "1.5.0"
+version: "1.6.0"
 created: 2026-08-01
 updated: 2026-11-28
 language: en
@@ -19,6 +19,10 @@ related: [architecture-principles, engineering-standards, repository-classificat
 
 Changelog:
 
+- v1.6.0: Sections 4.2 and 5.1 add `interaction-governance` (agent response
+  format) and `model-governance` (model routing and cross-model review), the
+  two platform capability repositories created after this blueprint was last
+  revised.
 - v1.5.0: Section 9 adds third-party action pinning (commit SHA, kept
   current by Dependabot version updates) to the baseline. The rule itself
   lives in `SECURITY-BASELINE.md` ("Third-party actions") so that one owner
@@ -29,9 +33,6 @@ Changelog:
   governance passes" from that same gate: not actually enforced pre-merge on
   `develop` in most repositories today. Replaced both with what actually
   gates that merge.
-- v1.3.0: Section 14 distinguishes the *review* cadence it defines from the
-  *delivery* cadence introduced in `AGENTS.md`, so the two uses of the word do
-  not read as one policy stated twice.
 
 ---
 
@@ -209,6 +210,30 @@ Ownership:
 - does not own generic CI orchestration;
 - does not own business process content.
 
+#### `interaction-governance`
+Purpose:
+- agent response format (the F1–F16 interaction standard);
+- the always-on session hook that injects it and the closing-format check;
+- the agent tooling catalog (what a skill, plugin, subagent, hook or MCP
+  server is, and where each lives).
+
+Ownership:
+- owns how an agent formats its replies to a person;
+- does not own document content or document consistency (`docs-governance`);
+- does not own which model does the work (`model-governance`).
+
+#### `model-governance`
+Purpose:
+- model routing: which model family does which job;
+- cross-model procedures: cross-research across families and second-opinion
+  review by a different family.
+
+Ownership:
+- owns the routing table and the procedures that use more than one model
+  family;
+- does not own response format (`interaction-governance`);
+- does not own the review criteria of a phase or document, only who reviews.
+
 ### 4.3 Method repository
 
 #### `ai-assisted-sdd-template`
@@ -265,6 +290,8 @@ Use this ownership matrix to avoid redundancy.
 | Reusable CI workflows | `platform-workflows` | all delivery repositories |
 | Branch/merge/commit governance | `git-governance` | all repositories using Claude Code |
 | Markdown/document consistency | `docs-governance` | repositories with governed docs |
+| Agent response format | `interaction-governance` | all repositories using Claude Code |
+| Model routing and cross-model review | `model-governance` | all repositories using AI agents |
 | Project delivery method | `ai-assisted-sdd-template` | all new product repositories |
 | Product-specific implementation | product repositories | project team |
 
