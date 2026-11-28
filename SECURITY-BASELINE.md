@@ -3,9 +3,9 @@ title: "Security and Reliability Baseline"
 doc_type: governance
 description: "The organization-level security and reliability controls Licorsy repositories adopt, split by whether they apply to every repository or only to those with a deployment surface, the additional controls required for regulated or sensitive systems, and how this baseline relates to the org-wide SECURITY.md policy."
 status: active
-version: "1.2.0"
+version: "1.3.0"
 created: 2026-08-01
-updated: 2026-08-07
+updated: 2026-11-28
 language: en
 id: security-baseline
 owner: Alexandre Clemente
@@ -53,6 +53,8 @@ tooling ones:**
 - branch protection and rulesets
 - dependency review
 - secret scanning
+- third-party actions pinned by commit SHA, kept current by Dependabot
+  version updates (see [Third-party actions](#third-party-actions))
 
 **Runtime-level — every repository with a deployment surface:**
 
@@ -83,6 +85,7 @@ directly rather than the API:
 | Dependabot alerts and security updates | **Enabled** |
 | Secret scanning validity checks | **Not available** — GitHub Advanced Security only, and this organization is on the free plan |
 | Dependency review | **Enabled, all five repositories.** Each calls `platform-workflows`' `ci-security.yml`, which implements it |
+| Third-party action pinning and version updates | **Policy adopted 2026-11-28** ([Third-party actions](#third-party-actions)). Applied in this repository first; rollout to the others is tracked in [licorsy/.github#63](https://github.com/licorsy/.github/issues/63) |
 
 Push protection is the control worth naming separately: secret scanning reports
 a leaked credential *after* it is pushed, push protection refuses the push. On
@@ -102,6 +105,46 @@ signal to act on. Worth being honest about what closing it bought: none of the
 five repositories carries a dependency manifest today, so the check currently
 passes trivially. That made it cheap to add, not urgent, and is also why
 nothing here should be read as more thoroughly tested than a presence check.
+
+### Third-party actions
+
+The single rule for every `uses:` reference in a Licorsy workflow. Repositories
+apply it; they do not restate it.
+
+1. **Third-party actions are pinned by full commit SHA, with the release in a
+   trailing comment:**
+   `uses: actions/checkout@<40-hex-sha> # v7.0.1`. A tag can be moved to other
+   code after review; a SHA cannot. The comment is what makes the pin readable
+   and what Dependabot rewrites on update.
+2. **First-party references are exempt:** `licorsy/*@vN` (for example
+   `licorsy/platform-workflows/.github/workflows/ci-security.yml@v1`,
+   `licorsy/docs-governance/action@v1`). The moving major tag is the release
+   contract of those repositories, and their `release-integrity` monitor checks
+   that it points at the latest release. Pinning them by SHA would cut
+   consumers off from the fixes that contract promises.
+3. **Dependabot version updates are the update mechanism.** Each repository
+   carries `.github/dependabot.yml` with the `github-actions` ecosystem,
+   `target-branch: develop` (updates enter through the normal flow, never
+   straight into `main`), `licorsy/*` ignored, and all updates grouped into one
+   pull request. This repository's [`.github/dependabot.yml`](.github/dependabot.yml)
+   is the reference copy; the `git-governance` scaffold and the project
+   template copy it rather than writing their own.
+   Dependabot *alerts and security updates* (Applied state below) are a
+   separate, org-level setting and stay on.
+4. **Initial pinning uses an existing tool** (for example
+   [`pinact`](https://github.com/suzuki-shunsuke/pinact)) or a one-off lookup
+   (`gh api repos/<owner>/<action>/commits/<tag> -q .sha`), run once per
+   repository. No in-house helper is built for it; after the first pass,
+   Dependabot keeps SHAs and comments current.
+
+Compliance check, from a repository root; it must print nothing:
+
+```bash
+grep -rhoE 'uses: [^ ]+@[^ ]+' .github/workflows | grep -vE '@[0-9a-f]{40}|licorsy/'
+```
+
+The same rule applies to SHA-pinned actions a repository ships as templates
+for others to copy, not only to the workflows it runs itself.
 
 ## Additional controls for regulated or sensitive systems
 
