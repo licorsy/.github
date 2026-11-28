@@ -4,9 +4,9 @@ subtitle: "Operating Model, Engineering Standards, and Platform Architecture"
 doc_type: governance
 description: "Canonical operating model for Licorsy — organizational principles, repository architecture and ownership boundaries, architecture and engineering standards, security and reliability baseline, tooling strategy, maturity model, and governance cadence."
 status: active
-version: "1.4.0"
+version: "1.5.0"
 created: 2026-08-01
-updated: 2026-08-07
+updated: 2026-11-28
 language: en
 id: organizational-blueprint
 owner: Alexandre Clemente
@@ -19,6 +19,10 @@ related: [architecture-principles, engineering-standards, repository-classificat
 
 Changelog:
 
+- v1.5.0: Section 9 adds third-party action pinning (commit SHA, kept
+  current by Dependabot version updates) to the baseline. The rule itself
+  lives in `SECURITY-BASELINE.md` ("Third-party actions") so that one owner
+  states it for the whole organization.
 - v1.4.0: Section 8.2's "Before merge to `develop`" gate no longer lists
   "review completed" — it contradicted `AGENTS.md`'s autonomous,
   zero-required-approval merge policy for `develop`. Also dropped "docs
@@ -28,11 +32,6 @@ Changelog:
 - v1.3.0: Section 14 distinguishes the *review* cadence it defines from the
   *delivery* cadence introduced in `AGENTS.md`, so the two uses of the word do
   not read as one policy stated twice.
-- v1.2.0: Sections 4.4, 11, and 13 no longer name the private product
-  repositories individually. This repository is public and they are not; naming
-  them published the organization's private project list for no governance
-  benefit, since every rule applies to the category. One of the names was also
-  stale — it referred to a repository that does not exist.
 
 ---
 
@@ -425,6 +424,9 @@ Every serious project must adopt:
 - branch protection and rulesets;
 - dependency review;
 - secret scanning;
+- third-party GitHub Actions pinned by commit SHA and kept current by
+  Dependabot version updates (rule: `SECURITY-BASELINE.md`, "Third-party
+  actions");
 - structured logging;
 - tracing correlation IDs;
 - OpenTelemetry instrumentation;
