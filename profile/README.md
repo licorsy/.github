@@ -27,6 +27,10 @@ It exists for two purposes at once: as the foundation of a software business, an
 
 **[git-governance](https://github.com/licorsy/git-governance)** — portable branch and merge governance: a branch/permission taxonomy, promotion commands, and an idempotent script that configures real GitHub rulesets. Installable in any repository.
 
+**[interaction-governance](https://github.com/licorsy/interaction-governance)** — agent response format as a single-owner convention: the F1–F16 interaction standard, injected into every Claude Code session by a hook and checked at the close of each reply, plus a catalog of agent tooling.
+
+**[model-governance](https://github.com/licorsy/model-governance)** — model routing: which model family does which job, plus two procedures that use more than one family — cross-research with a written reconciliation, and second-opinion review whose findings are verified against the source before any is accepted.
+
 **[platform-workflows](https://github.com/licorsy/platform-workflows)** — platform-level CI/CD and workflow automation shared across the organization's repositories.
 
 ### Organization

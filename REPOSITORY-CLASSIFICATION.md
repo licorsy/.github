@@ -3,9 +3,9 @@ title: "Repository Classification"
 doc_type: governance
 description: "The four Licorsy repository categories, what each repository owns and must not own, the single-owner matrix that prevents duplicated policy, the verified portability status of each platform repository, and the open gaps tracked against that model."
 status: active
-version: "1.30.0"
+version: "1.31.0"
 created: 2026-08-01
-updated: 2026-08-07
+updated: 2026-11-28
 language: en
 id: repository-classification
 owner: Alexandre Clemente
@@ -44,6 +44,15 @@ composite action, which callers invoke as a step; what it does not own is
 generic CI orchestration — deciding *when* checks run across plugins — or
 business process content.
 
+**`interaction-governance`** — agent response format: the F1–F16 interaction
+standard, the session hook that injects it, the closing-format check, and the
+agent tooling catalog. Does not own document consistency or model choice.
+
+**`model-governance`** — model routing (which model family does which job) and
+the procedures that use more than one family: cross-research and
+second-opinion review. Does not own response format or a phase's review
+criteria — only who reviews.
+
 ### Method repository
 
 **`ai-assisted-sdd-template`** — the golden path for new projects: the SDD
@@ -76,6 +85,8 @@ product's name to be actionable.
 | Reusable CI workflows | `platform-workflows` | all delivery repositories |
 | Branch/merge/commit governance | `git-governance` | all repositories using Claude Code |
 | Markdown/document consistency | `docs-governance` | repositories with governed docs |
+| Agent response format | `interaction-governance` | all repositories using Claude Code |
+| Model routing and cross-model review | `model-governance` | all repositories using AI agents |
 | Project delivery method | `ai-assisted-sdd-template` | all new product repositories |
 | Product-specific implementation | product repositories | project team |
 
@@ -102,6 +113,8 @@ of 2026-08-02:
 | `git-governance` | Yes, with one caveat | The `pr-checks.yml` it scaffolds hardcodes `licorsy/docs-governance/action@v1`, but the step is gated so it stays inert without a local `.docgov.config.js`. A fork that also uses docs-governance would run Licorsy's action until it repoints that line |
 | `docs-governance` | Yes | Engine is config-driven; all scoping comes from the consuming repository's `.docgov.config.js` |
 | `ai-assisted-sdd-template` | Yes, with the CI opted out | Content is portable. The `ci-docs`/`ci-security` jobs call Licorsy's reusable workflows, but both are guarded by `if: github.repository_owner == 'licorsy'`, so a project created from the template outside this org gets no documentation or security automation until it repoints those `uses:` lines or drops the guard — an explicit choice rather than a silent dependency (gap 1, closed) |
+| `interaction-governance` | Yes | Verified 2026-11-28. A Claude Code plugin with no dependency on another Licorsy repository; the Licorsy name appears only in attribution and in the hook's pointer back to its own repository |
+| `model-governance` | Yes, with external CLIs | Verified 2026-11-28. No dependency on another Licorsy repository, but its procedures call other vendors' CLIs (Antigravity, Copilot) that the user must install and sign in to; `scripts/check-clis.sh` reports what is missing |
 | `platform-workflows` | N/A | Organization-specific by design; it is the thing others point at |
 
 ## Known gaps
