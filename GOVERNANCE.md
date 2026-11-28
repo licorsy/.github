@@ -3,9 +3,9 @@ title: "Governance"
 doc_type: governance
 description: "How decisions are made and changes are approved across the licorsy organization: where the canonical operating model lives, ownership and the private contact channel, the Change-as-prompt gate, and semantic versioning for plugins and the process template."
 status: active
-version: "1.1.0"
+version: "1.1.1"
 created: 2026-07-31
-updated: 2026-08-01
+updated: 2026-11-28
 language: en
 id: governance
 owner: Alexandre Clemente
@@ -54,7 +54,7 @@ which applies when.
 
 ## Plugin and process-template versioning
 
-Plugins (`git-governance`, `docs-governance`) follow semantic versioning.
+Plugins (`git-governance`, `docs-governance`, `interaction-governance`, `model-governance`) follow semantic versioning.
 Breaking changes increment the major version; downstream repositories pin `@v1`, `@v2`, etc.
 
 `ai-assisted-sdd-template` — the source of the Spec-Driven Development process, the

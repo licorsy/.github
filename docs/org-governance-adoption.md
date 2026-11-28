@@ -3,9 +3,9 @@ title: "Org-Wide Governance Adoption"
 doc_type: manual
 description: "Runbook for the git-governance and docs-governance plugins across licorsy repositories: which repository owns which part of the automation, what a compliant repository looks like in-repo and on GitHub, how to bring an existing repository up to standard, and how a new repository inherits it."
 status: active
-version: "1.5.0"
+version: "1.5.1"
 created: 2026-08-01
-updated: 2026-08-07
+updated: 2026-11-28
 language: en
 id: org-governance-adoption
 owner: Alexandre Clemente
@@ -81,6 +81,12 @@ A compliant repository carries six artifacts:
 | `.github/workflows/pr-checks.yml` | `init-governance.sh` | Remote gate at promotion points only |
 | `.docgov.config.js` | `docgov init`, then edited | Which documents are governed, and how |
 | `.claude/settings.json` | `init-governance.sh` | Declares `enabledPlugins` so plugin availability belongs to the repo |
+
+A seventh artifact, `.github/dependabot.yml` (the rule is in
+[`SECURITY-BASELINE.md`](../SECURITY-BASELINE.md), "Third-party actions"), is
+adopted but not yet part of this list or of the check below: the scaffold,
+the template and the compliance check gain it as
+[licorsy/.github#63](https://github.com/licorsy/.github/issues/63) rolls out.
 
 Compliance is now measurable rather than asserted:
 `platform-workflows`' `governance-compliance.yml` checks all six as a reusable

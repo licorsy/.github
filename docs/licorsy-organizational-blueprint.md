@@ -4,9 +4,9 @@ subtitle: "Operating Model, Engineering Standards, and Platform Architecture"
 doc_type: governance
 description: "Canonical operating model for Licorsy — organizational principles, repository architecture and ownership boundaries, architecture and engineering standards, security and reliability baseline, tooling strategy, maturity model, and governance cadence."
 status: active
-version: "1.4.0"
+version: "1.6.1"
 created: 2026-08-01
-updated: 2026-08-07
+updated: 2026-11-28
 language: en
 id: organizational-blueprint
 owner: Alexandre Clemente
@@ -19,20 +19,16 @@ related: [architecture-principles, engineering-standards, repository-classificat
 
 Changelog:
 
-- v1.4.0: Section 8.2's "Before merge to `develop`" gate no longer lists
-  "review completed" — it contradicted `AGENTS.md`'s autonomous,
-  zero-required-approval merge policy for `develop`. Also dropped "docs
-  governance passes" from that same gate: not actually enforced pre-merge on
-  `develop` in most repositories today. Replaced both with what actually
-  gates that merge.
-- v1.3.0: Section 14 distinguishes the *review* cadence it defines from the
-  *delivery* cadence introduced in `AGENTS.md`, so the two uses of the word do
-  not read as one policy stated twice.
-- v1.2.0: Sections 4.4, 11, and 13 no longer name the private product
-  repositories individually. This repository is public and they are not; naming
-  them published the organization's private project list for no governance
-  benefit, since every rule applies to the category. One of the names was also
-  stale — it referred to a repository that does not exist.
+- v1.6.1: Section 4.3's "must not own" list for the template names all four
+  plugin repositories, not only the first two.
+- v1.6.0: Sections 4.2 and 5.1 add `interaction-governance` (agent response
+  format) and `model-governance` (model routing and cross-model review), the
+  two platform capability repositories created after this blueprint was last
+  revised.
+- v1.5.0: Section 9 adds third-party action pinning (commit SHA, kept
+  current by Dependabot version updates) to the baseline. The rule itself
+  lives in `SECURITY-BASELINE.md` ("Third-party actions") so that one owner
+  states it for the whole organization.
 
 ---
 
@@ -210,6 +206,30 @@ Ownership:
 - does not own generic CI orchestration;
 - does not own business process content.
 
+#### `interaction-governance`
+Purpose:
+- agent response format (the F1–F16 interaction standard);
+- the always-on session hook that injects it and the closing-format check;
+- the agent tooling catalog (what a skill, plugin, subagent, hook or MCP
+  server is, and where each lives).
+
+Ownership:
+- owns how an agent formats its replies to a person;
+- does not own document content or document consistency (`docs-governance`);
+- does not own which model does the work (`model-governance`).
+
+#### `model-governance`
+Purpose:
+- model routing: which model family does which job;
+- cross-model procedures: cross-research across families and second-opinion
+  review by a different family.
+
+Ownership:
+- owns the routing table and the procedures that use more than one model
+  family;
+- does not own response format (`interaction-governance`);
+- does not own the review criteria of a phase or document, only who reviews.
+
 ### 4.3 Method repository
 
 #### `ai-assisted-sdd-template`
@@ -228,7 +248,7 @@ Must not own:
 - org-wide issue/PR templates;
 - org-wide community health files;
 - reusable CI implementation logic already hosted in `platform-workflows`;
-- plugin logic from `git-governance` or `docs-governance`.
+- plugin logic from `git-governance`, `docs-governance`, `interaction-governance` or `model-governance`.
 
 ### 4.4 Product repositories
 
@@ -266,6 +286,8 @@ Use this ownership matrix to avoid redundancy.
 | Reusable CI workflows | `platform-workflows` | all delivery repositories |
 | Branch/merge/commit governance | `git-governance` | all repositories using Claude Code |
 | Markdown/document consistency | `docs-governance` | repositories with governed docs |
+| Agent response format | `interaction-governance` | all repositories using Claude Code |
+| Model routing and cross-model review | `model-governance` | all repositories using AI agents |
 | Project delivery method | `ai-assisted-sdd-template` | all new product repositories |
 | Product-specific implementation | product repositories | project team |
 
@@ -425,6 +447,9 @@ Every serious project must adopt:
 - branch protection and rulesets;
 - dependency review;
 - secret scanning;
+- third-party GitHub Actions pinned by commit SHA and kept current by
+  Dependabot version updates (rule: `SECURITY-BASELINE.md`, "Third-party
+  actions");
 - structured logging;
 - tracing correlation IDs;
 - OpenTelemetry instrumentation;
