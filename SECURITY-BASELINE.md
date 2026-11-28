@@ -3,7 +3,7 @@ title: "Security and Reliability Baseline"
 doc_type: governance
 description: "The organization-level security and reliability controls Licorsy repositories adopt, split by whether they apply to every repository or only to those with a deployment surface, the additional controls required for regulated or sensitive systems, and how this baseline relates to the org-wide SECURITY.md policy."
 status: active
-version: "1.3.0"
+version: "1.3.1"
 created: 2026-08-01
 updated: 2026-11-28
 language: en
@@ -71,7 +71,9 @@ a repository that has the surface the control applies to.
 
 ### Applied state
 
-Across all five `licorsy` repositories — not just this one. Branch protection
+Across the five `licorsy` repositories that existed on 2026-08-01 — not just
+this one; `interaction-governance` and `model-governance`, created later, were
+not part of that verification. Branch protection
 through Dependabot were verified live against the GitHub API on 2026-08-01 and
 have not been re-checked since; dependency review was corrected and
 re-verified on 2026-08-07, by reading each repository's `pr-checks.yml`
@@ -98,7 +100,9 @@ returns 200, and leaves the setting `disabled`. Reading the response back is the
 only way to find out — which is why the first five rows above were verified
 against the API rather than assumed from a successful call.
 
-**All repository-level controls are met.** Dependency review was the last to
+**All repository-level controls are met, except third-party action pinning**
+(adopted 2026-11-28; rollout tracked in
+[licorsy/.github#63](https://github.com/licorsy/.github/issues/63)). Dependency review was the last to
 close, on 2026-08-02 — the gap survived unnoticed because a baseline whose own
 home repository quietly failed a control read as decoration rather than as a
 signal to act on. Worth being honest about what closing it bought: none of the
@@ -128,8 +132,9 @@ apply it; they do not restate it.
    straight into `main`), `licorsy/*` ignored, and all updates grouped into one
    pull request. This repository's [`.github/dependabot.yml`](.github/dependabot.yml)
    is the reference copy; the `git-governance` scaffold and the project
-   template copy it rather than writing their own.
-   Dependabot *alerts and security updates* (Applied state below) are a
+   template are to copy it rather than write their own (rollout tracked in
+   [licorsy/.github#63](https://github.com/licorsy/.github/issues/63)).
+   Dependabot *alerts and security updates* (Applied state above) are a
    separate, org-level setting and stay on.
 4. **Initial pinning uses an existing tool** (for example
    [`pinact`](https://github.com/suzuki-shunsuke/pinact)) or a one-off lookup

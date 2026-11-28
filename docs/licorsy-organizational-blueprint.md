@@ -4,7 +4,7 @@ subtitle: "Operating Model, Engineering Standards, and Platform Architecture"
 doc_type: governance
 description: "Canonical operating model for Licorsy — organizational principles, repository architecture and ownership boundaries, architecture and engineering standards, security and reliability baseline, tooling strategy, maturity model, and governance cadence."
 status: active
-version: "1.6.0"
+version: "1.6.1"
 created: 2026-08-01
 updated: 2026-11-28
 language: en
@@ -19,6 +19,8 @@ related: [architecture-principles, engineering-standards, repository-classificat
 
 Changelog:
 
+- v1.6.1: Section 4.3's "must not own" list for the template names all four
+  plugin repositories, not only the first two.
 - v1.6.0: Sections 4.2 and 5.1 add `interaction-governance` (agent response
   format) and `model-governance` (model routing and cross-model review), the
   two platform capability repositories created after this blueprint was last
@@ -27,12 +29,6 @@ Changelog:
   current by Dependabot version updates) to the baseline. The rule itself
   lives in `SECURITY-BASELINE.md` ("Third-party actions") so that one owner
   states it for the whole organization.
-- v1.4.0: Section 8.2's "Before merge to `develop`" gate no longer lists
-  "review completed" — it contradicted `AGENTS.md`'s autonomous,
-  zero-required-approval merge policy for `develop`. Also dropped "docs
-  governance passes" from that same gate: not actually enforced pre-merge on
-  `develop` in most repositories today. Replaced both with what actually
-  gates that merge.
 
 ---
 
@@ -252,7 +248,7 @@ Must not own:
 - org-wide issue/PR templates;
 - org-wide community health files;
 - reusable CI implementation logic already hosted in `platform-workflows`;
-- plugin logic from `git-governance` or `docs-governance`.
+- plugin logic from `git-governance`, `docs-governance`, `interaction-governance` or `model-governance`.
 
 ### 4.4 Product repositories
 

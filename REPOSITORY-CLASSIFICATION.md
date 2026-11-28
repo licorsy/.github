@@ -3,7 +3,7 @@ title: "Repository Classification"
 doc_type: governance
 description: "The four Licorsy repository categories, what each repository owns and must not own, the single-owner matrix that prevents duplicated policy, the verified portability status of each platform repository, and the open gaps tracked against that model."
 status: active
-version: "1.31.0"
+version: "1.31.1"
 created: 2026-08-01
 updated: 2026-11-28
 language: en
@@ -60,8 +60,8 @@ operating model, project bootstrap, and project-level governance structure.
 
 Must **not** own organization-wide issue/PR templates, organization-wide
 community health files, reusable CI implementation logic that belongs to
-`platform-workflows`, or plugin logic from `git-governance` /
-`docs-governance`.
+`platform-workflows`, or plugin logic from `git-governance`,
+`docs-governance`, `interaction-governance` or `model-governance`.
 
 ### Product repositories
 
@@ -106,7 +106,7 @@ product's name to be actionable.
 
 Rule 6 is the blueprint's wording and is deliberately a "should" — portability
 is a goal to be measured, not a gate that blocks a release. Verified state as
-of 2026-08-02:
+of 2026-08-02, unless a row gives its own date:
 
 | Repository | Portable standalone? | Notes |
 | --- | --- | --- |
