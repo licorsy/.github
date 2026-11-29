@@ -3,9 +3,9 @@ title: "Repository Classification"
 doc_type: governance
 description: "The four Licorsy repository categories, what each repository owns and must not own, the single-owner matrix that prevents duplicated policy, the verified portability status of each platform repository, and the accepted gaps recorded against that model."
 status: active
-version: "1.32.0"
+version: "1.33.0"
 created: 2026-08-01
-updated: 2026-11-28
+updated: 2026-11-29
 language: en
 id: repository-classification
 owner: Alexandre Clemente
@@ -101,6 +101,12 @@ product's name to be actionable.
 5. The template defines **how projects are structured**, not how every
    organization-level policy is implemented.
 6. Plugins should remain portable and usable outside Licorsy.
+7. A **manager-monitor** repository — one whose job is to keep the order,
+   the state and the follow-up of work that lives elsewhere — **points to that
+   work and does not implement it.** A step whose real work belongs to another
+   repository is done there, in a session of that repository; the
+   manager-monitor keeps only a line with a link and whether it finished.
+   Which repository plays this role is named privately, not here.
 
 ## Portability status
 
