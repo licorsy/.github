@@ -4,9 +4,9 @@ subtitle: "Operating Model, Engineering Standards, and Platform Architecture"
 doc_type: governance
 description: "Canonical operating model for Licorsy — organizational principles, repository architecture and ownership boundaries, architecture and engineering standards, security and reliability baseline, tooling strategy, maturity model, and governance cadence."
 status: active
-version: "1.6.1"
+version: "1.7.0"
 created: 2026-08-01
-updated: 2026-11-28
+updated: 2026-11-29
 language: en
 id: organizational-blueprint
 owner: Alexandre Clemente
@@ -19,16 +19,14 @@ related: [architecture-principles, engineering-standards, repository-classificat
 
 Changelog:
 
+- v1.7.0: Section 5.2 adds rule 7: a manager-monitor repository points to
+  the work it tracks and does not implement it.
 - v1.6.1: Section 4.3's "must not own" list for the template names all four
   plugin repositories, not only the first two.
 - v1.6.0: Sections 4.2 and 5.1 add `interaction-governance` (agent response
   format) and `model-governance` (model routing and cross-model review), the
   two platform capability repositories created after this blueprint was last
   revised.
-- v1.5.0: Section 9 adds third-party action pinning (commit SHA, kept
-  current by Dependabot version updates) to the baseline. The rule itself
-  lives in `SECURITY-BASELINE.md` ("Third-party actions") so that one owner
-  states it for the whole organization.
 
 ---
 
@@ -299,6 +297,12 @@ Use this ownership matrix to avoid redundancy.
 4. CI workflow logic belongs in `platform-workflows`, not copied inline across repositories.
 5. The template defines **how projects are structured**, not **how every org-level policy is implemented**.
 6. Plugins should remain portable and usable outside Licorsy.
+7. A **manager-monitor** repository — one whose job is to keep the order,
+   the state and the follow-up of work that lives elsewhere — **points to that
+   work and does not implement it.** A step whose real work belongs to another
+   repository is done there, in a session of that repository; the
+   manager-monitor keeps only a line with a link and whether it finished.
+   Which repository plays this role is named privately, not here.
 
 ## 6. Architecture standards
 
